@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examenhulp Godsdienst (5de jaar)</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #eef2f8;
+      --text: #182230;
+      --muted: #546275;
+      --primary: #1e40af;
+      --primary-soft: #e0e7ff;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --border: #d8e0ec;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(24, 34, 48, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #172554 0%, #1e40af 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0.45rem 0 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.55rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+
+    .btn-light:hover {
+      background: #eff6ff;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-color: #ffffff;
+    }
+
+    main {
+      padding: 1.75rem 0 3rem;
+    }
+
+    .help-banner {
+      display: none;
+      background: var(--warn-soft);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .help-banner.open {
+      display: block;
+    }
+
+    .help-banner h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.25rem;
+      color: #172554;
+    }
+
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0 0 0.7rem;
+    }
+
+    p:last-child, ul:last-child, ol:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0.35rem 0 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pill-blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill-teal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-amber {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .example-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      margin-top: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    .exam-tip {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: #172554;
+      font-weight: 700;
+    }
+
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 1.15rem;
+      margin-top: 0.6rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.52rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+    }
+
+    .timeline-date {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.88rem;
+    }
+
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+      background: #fcfdff;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .option-label {
+      display: block;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: #f8faff;
+    }
+
+    .option-label.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-label.wrong {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .score-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .model-answer {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      background: var(--ok-soft);
+      border-left: 4px solid var(--ok);
+      color: #14532d;
+      font-size: 0.92rem;
+    }
+
+    .model-answer.visible {
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    @media print {
+      header, .help-banner, .toolbar, footer, .btn, nav.tabs {
+        display: none !important;
+      }
+      .page {
+        display: block !important;
+        page-break-after: always;
+      }
+      .model-answer {
+        display: block !important;
+      }
+      .card, .quiz-item {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="badge">Godsdienst · 5de jaar · Examenstudiehulp</span>
+          <h1>Samenvatting &amp; Oefenplatform</h1>
+          <p class="subtitle">
+            Gebaseerd op je notities over goed, kwaad en ethiek, waarden en normen, geweten,
+            benaderingen en mechanismen van het kwaad, Pater Damiaan en de vragen van de week.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-light" onclick="toggleHelp()">Examenhulp &amp; tips</button>
+          <button type="button" class="btn btn-outline-light" onclick="window.print()">Afdrukken / PDF</button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Hoofdnavigatie">
+        <button type="button" class="tab-btn active" data-tab="ethiek" onclick="showTab('ethiek')">1. Goed, Kwaad &amp; Ethiek</button>
+        <button type="button" class="tab-btn" data-tab="mechanismen" onclick="showTab('mechanismen')">2. Benaderingen &amp; Mechanismen</button>
+        <button type="button" class="tab-btn" data-tab="damiaan" onclick="showTab('damiaan')">3. Pater Damiaan</button>
+        <button type="button" class="tab-btn" data-tab="weekvraag" onclick="showTab('weekvraag')">4. Vraag van de week</button>
+        <button type="button" class="tab-btn" data-tab="oefeningen" onclick="showTab('oefeningen')">5. Oefeningen &amp; Zelfcheck</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="helpBanner" class="help-banner">
+      <h3>Examenhulp &amp; studietips voor dit vak</h3>
+      <ul>
+        <li><strong>Begrippen scherp houden:</strong> Onderscheid steeds <em>waarden</em> (wat we belangrijk vinden), <em>normen</em> (concrete regels/wetten die kwetsbare waarden beschermen), <em>waardenconflict</em> en <em>ethisch dilemma</em>.</li>
+        <li><strong>Niet verwarren:</strong> Bij <em>Benaderingen van het kwade</em> gaat het om hoe mensen naar het kwaad kijken (<em>individualisering</em>, <em>contextualisering</em>, <em>ethisering</em>). Bij <em>Mechanismen van kwaad gedrag</em> gaat het om hoe kwaad gedrag ontstaat of wordt uitgevoerd (<em>fragmentatie</em>, <em>depersonalisering</em>, <em>machtswellust</em>).</li>
+        <li><strong>Voorbeelden paraat hebben:</strong> Koppel elk begrip aan minstens één concreet voorbeeld uit de les (zoals zwart werk, duurzaam ondernemen, het Milgram-experiment, <em>Die Welle</em>, de Shoah of Pater Damiaan).</li>
+      </ul>
+    </div>
+
+    <!-- PAGINA 1: GOED, KWAAD & ETHIEK -->
+    <section id="ethiek" class="page active">
+      <div class="card">
+        <span class="pill pill-blue">Basisbegrippen</span>
+        <h2>Goed, kwaad en wat is ethiek?</h2>
+        <p>
+          In de lessen rond <em>"Het is schoon een goed mens te zijn"</em> staat de vraag centraal wat goed en kwaad is bij de mens en in de wereld, en hoe we daarover nadenken.
+        </p>
+        <ul>
+          <li><strong>Een goed mens:</strong> iemand die vriendelijk, behulpzaam, sociaal en eerlijk is. In het dagelijks leven zeggen we ook vaker "goed" bij alledaagse situaties (goed gezind zijn, goed geslapen hebben, goed gestudeerd hebben of een goede match gespeeld hebben).</li>
+          <li><strong>Goedheid en kwaad in de natuur vs. bij de mens:</strong> Er is een verschil tussen gebeurtenissen in de natuur (zoals regen tijdens een bosbrand of een wandeling in het bos) en menselijk handelen. Bij mensen spreken we over <strong>ethisch goed</strong> en <strong>ethisch kwaad</strong>.</li>
+          <li><strong>Ethiek:</strong> het bestuderen van en nadenken over het menselijk gedrag met betrekking tot goed en kwaad.</li>
+          <li><strong>Centrale ethische vraag:</strong> <em>Wie bepaalt wat er goed en kwaad is?</em></li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-teal">Waarden &amp; Normen</span>
+          <h2>Waarden, kwetsbaarheid en normen</h2>
+          <p>
+            <strong>Waarden</strong> zijn datgene wat voor jou of een groep belangrijk en waardevol is, en waardoor je keuzes maakt in het leven (bijv. eerlijkheid, veiligheid, liefde, familie, vriendschap, geld).
+          </p>
+          <ul>
+            <li><strong>Kwetsbaarheid:</strong> hoe waardevoller iets voor jou is, hoe kwetsbaarder je ervoor bent als het wordt bedreigd of geschonden.</li>
+            <li><strong>Normen:</strong> concrete regels, afspraken of wetten die kwetsbare waarden beschermen en schending helpen voorkomen.</li>
+            <li><strong>Waardenschalen:</strong> mensen en groepen (zoals school, gezin of samenleving) kunnen een eigen rangorde of schaal van waarden hebben.</li>
+          </ul>
+          <div class="example-box">
+            <strong>Voorbeeld:</strong> Als <em>veiligheid</em> en <em>gezondheid</em> belangrijke waarden zijn, is een verkeersregel of snelheidslimiet een <em>norm</em> om die waarden te beschermen.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-amber">Keuzemomenten</span>
+          <h2>Waardenconflict vs. ethisch dilemma</h2>
+          <ul>
+            <li><strong>Waardenconflict:</strong> twee of meer waarden botsen met elkaar (bijv. eerlijkheid tegenover vriendschap of loyaliteit).</li>
+            <li><strong>Ethisch dilemma:</strong> een moeilijke keuzesituatie bij één persoon waarbij verschillende waarden of plichten tegenover elkaar staan en elke keuze een keerzijde of spanning met zich meebrengt.</li>
+          </ul>
+          <div class="exam-tip">
+            <strong>Examenaandachtspunt:</strong> Leg bij een casus niet alleen uit welke waarden meespelen, maar benoem ook welke norm of welk belang er onder druk staat.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-blue">Toepassing 1</span>
+          <h2>Ethiek in de samenleving: Zwart werk</h2>
+          <p>In de notities wordt <strong>zwart werk</strong> bekeken vanuit meerdere invalshoeken:</p>
+          <ul>
+            <li><strong>Economisch aspect:</strong> er kan sprake zijn van een "winst" of voordeel op korte termijn (bijv. een lager bedrag voor een student of klant), maar zwart werk zorgt ook voor minder overheidsinkomsten.</li>
+            <li><strong>Juridisch aspect:</strong> zwart werk is in strijd met de wet / fiscale en sociale regels.</li>
+            <li><strong>Ethisch aspect:</strong> minder belastinginkomsten kunnen leiden tot belastingstijgingen of minder middelen om kwetsbare groepen te helpen (zoals zieken, werklozen, armen en ouderen). Eerlijke bijdragen hangen samen met rechtvaardigheid en solidariteit tegenover wie kwetsbaarder is.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-teal">Toepassing 2</span>
+          <h2>Ethiek &amp; economie: Duurzaam ondernemen</h2>
+          <p>
+            Een onderneming draait niet alleen om winst, maar ook om verantwoordelijkheid, respect en ethische waarden (<strong>duurzaam ondernemen</strong>).
+          </p>
+          <ul>
+            <li><strong>PPP-model (People, Planet, Profit):</strong> een onderneming moet oog hebben voor mensen (<em>People</em>), het milieu/de aarde (<em>Planet</em>) en economische leefbaarheid/winst (<em>Profit</em>).</li>
+            <li><strong>Donutmodel:</strong> een economisch kader dat zoekt naar een balans tussen een sociale ondergrens (niemand mag tekortkomen aan basisbehoeften) en een ecologisch plafond (de draagkracht van de aarde niet overschrijden).</li>
+            <li><strong>Geld, banken en investeringen:</strong> spaargeld, banken, leningen en investeringen zijn nooit los te zien van ethische keuzes over waar geld naartoe gaat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-blue">Innerlijk kompas &amp; groei</span>
+        <h2>Het geweten en morele ontwikkeling</h2>
+        <div class="grid-2" style="margin-bottom: 0;">
+          <div>
+            <h3>Werking van het geweten</h3>
+            <p>
+              Met een <strong>slecht geweten</strong> zitten houdt in dat je een schuldgevoel ervaart na een slechte daad of het vermoeden dat je iets fout hebt gedaan met een negatief gevolg voor jezelf of een ander.
+            </p>
+            <ul>
+              <li><strong>Afkeurend geweten (a posteriori / achteraf):</strong> oordeelt achteraf over eigen houding of handeling (schuldgevoel) of over het handelen van anderen (verontwaardiging/woede).</li>
+              <li><strong>Goedkeurend geweten (a posteriori / achteraf):</strong> geeft achteraf een positief gevoel of ethische voldoening wanneer je goed hebt gehandeld.</li>
+              <li><strong>Overwegend geweten (a priori / vooraf):</strong> weegt vooraf af wat goed of fout is vóór je een handeling stelt.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Morele ontwikkeling (Kohlberg &amp; fases)</h3>
+            <p>
+              In de notities wordt verwezen naar morele ontwikkelingsfasen (o.a. gelinkt aan <strong>Kohlberg</strong>):
+            </p>
+            <ul>
+              <li><strong>Vroege / voor-ethische of pre-conventionele fase:</strong> gedrag wordt sterk gestuurd door straf (vermijden wat waarvoor je gestraft wordt) en beloning (doen wat waarvoor je beloond wordt).</li>
+              <li><strong>Conventionele fase:</strong> afstemming op regels, verwachtingen van de groep of autoriteit.</li>
+              <li><strong>Post-conventionele fase:</strong> zelfstandig afwegen vanuit eigen principes en waarden, ook wanneer dat moeilijk is of ingaat tegen de gemakkelijke weg (zoals bij Pater Damiaan).</li>
+            </ul>
+            <div class="example-box">
+              <strong>Bijbelse verwijzing in de notities:</strong> het verhaal van <em>Abraham en Isaak</em> als voorbeeld van een ingrijpende geloofs- en gewetensbeproeving.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 2: BENADERINGEN & MECHANISMEN VAN HET KWAAD -->
+    <section id="mechanismen" class="page">
+      <div class="card">
+        <span class="pill pill-amber">Overzicht</span>
+        <h2>De complexiteit tussen goed en kwaad</h2>
+        <p>
+          Het thema <em>"Over de complexiteit tussen goed en kwaad"</em> illustreert grootschalig en alledaags menselijk leed — zoals de <strong>Shoah</strong> (vaak Holocaust genoemd), oorlog (bijv. Boetsja), kernwapens, armoede/dakloosheid van gezinnen en natuurrampen — en vraagt hoe kwaad ontstaat en wordt goedgepraat.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-blue">Deel 2 · Kijkwijzen</span>
+        <h2>Benaderingen van het kwade</h2>
+        <p>Hoe proberen mensen het kwade te verklaren of te benaderen?</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Benadering</th>
+              <th>Kernidee</th>
+              <th>Gevolgen &amp; voorbeelden uit de les</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Individualisering</strong></td>
+              <td>Het kwaad wordt toegeschreven aan het individu ("het zit in de gedachten/persoon van het individu; er is iets gestoord").</td>
+              <td>
+                Nadruk op individuele verantwoordelijkheid of "gestoord" gedrag. Gevaren: <strong>diabolisering</strong> van de dader (als een soort duivel/monster), <strong>stereotypering</strong> en <strong>propaganda</strong> (zoals antisemitische propaganda / <em>De eeuwige Jood</em> tijdens de Shoah). Beperking: verklaart onvoldoende hoe gewone mensen in een systeem meedoen.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. Contextualisering</strong></td>
+              <td>Kwaad gedrag wordt begrepen binnen een bredere situatie, groep, bevelstructuur of sociale context.</td>
+              <td>
+                Bijv. hoe iemand als <strong>Otto von Wächter</strong> (liefhebbende vader én SS-generaal) in een systeem functioneert, het <strong>Milgram-experiment</strong> (gehoorzaamheid aan autoriteit/parameters zoals bevelen, afstand, uniform) en de film <strong>Die Welle</strong> (groepsdruk, conformisme en autoriteit).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. Ethisering</strong></td>
+              <td>Kwaad gedrag wordt voorgesteld als iets goeds, noodzakelijks of gerechtvaardigd.</td>
+              <td>
+                <strong>Zelfrechtvaardiging</strong> ("wij doen het goede/noodzakelijke") en <strong>diabolisering van het slachtoffer</strong> (een groep wordt afgeschilderd als gevaarlijk of ongedierte, zoals de slogan <em>"Een jood en een luis is de pest in uw huis"</em>, of het beroep op <em>"Gott mit uns"</em>).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-teal">Mechanisme 3.1</span>
+          <h3>Fragmentatie</h3>
+          <p>
+            Een taak, verantwoordelijkheid of proces wordt opgedeeld in kleine stukjes ("fragmenten"). Daardoor ziet niet iedereen het volledige gevolg van het geheel en voelt men zich minder verantwoordelijk voor het eindresultaat.
+          </p>
+          <div class="example-box">
+            <strong>Voorbeeld:</strong> In <em>Die Welle</em> of in bureaucratische/hiërarchische systemen voert ieder een deeltaak uit zonder het grotere onrecht ten volle te willen zien.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-teal">Mechanisme 3.2</span>
+          <h3>Depersonalisering</h3>
+          <p>
+            Mensen worden ontdaan van hun persoonlijke identiteit en menselijkheid; ze worden gereduceerd tot een nummer, categorie of functie.
+          </p>
+          <div class="example-box">
+            <strong>Voorbeeld:</strong> Een kampnummer op een gestreept pak (zoals <em>126692</em> tijdens de Shoah) in plaats van een naam en levensverhaal, of het enkel zien van een rol/uniform.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-teal">Mechanisme 3.3</span>
+          <h3>Machtswellust</h3>
+          <p>
+            Het streven naar macht, controle, dominantie of aanzien over anderen kan ertoe leiden dat grenzen worden overschreden en anderen worden onderdrukt.
+          </p>
+          <div class="example-box">
+            <strong>Voorbeeld:</strong> Wanneer leiderschap of invloed in <em>Die Welle</em> omslaat in dwang, controle en uitsluiting van andersdenkenden.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 3: PATER DAMIAAN -->
+    <section id="damiaan" class="page">
+      <div class="card">
+        <span class="pill pill-blue">Levensverhaal &amp; keuzes</span>
+        <h2>Pater Damiaan (Jozef De Veuster)</h2>
+        <p>
+          Jozef De Veuster groeit op in een gezin waar aanvankelijk zijn broer <strong>Pamfiel</strong> voorbestemd lijkt om priester te worden (en in Leuven studeert, waar toen Frans werd gesproken). Jozef luistert graag naar kerkgeschiedenis, vooral over de broers <strong>Cosmas en Damianus</strong> (Romeinse artsen/geneesheren die stierven voor hun geloof).
+        </p>
+        <p>
+          Hoewel Jozef niet bekendstond om hoge schoolcijfers, is hij sterk, sportief/een atleet en een harde werker. Zijn vader ziet hem liever op de boerderij blijven, maar Jozef voelt een innerlijke drive ("goesting van binnenuit") om zijn eigen weg te gaan — een voorbeeld van <strong>post-conventionele</strong> keuze: kiezen voor wat hij wezenlijk wil en belangrijk vindt, ook als het moeilijk is.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-teal">Tijdlijn</span>
+        <h2>Belangrijke momenten uit het leven van Damiaan</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">1859 – 1863</div>
+            <div>Opleiding in Parijs; voorbereiding op het missionarisleven en de stap richting Hawaï.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">29 oktober 1863 – 19 maart 1864</div>
+            <div>
+              Zeereis met een driemaster naar Hawaï in de plaats van zijn ziek geworden broer Pamfiel. Ondanks aanvankelijke weigering weet hij de overste te overtuigen. De lange tocht is zwaar; hij is elke dag zeeziek.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Priesterwijding in Honolulu</div>
+            <div>
+              Bij zijn wijding kiest hij de naam <strong>Damiaan</strong> (naar de heilige Damianus) als teken van een nieuw begin en verbondenheid met ziekenzorg.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Molokai (lepra-eiland)</div>
+            <div>
+              Hij kiest bewust voor de moeilijkste weg: werken en leven bij mensen met lepra op Molokai, waar hij niet alleen geestelijke steun maar ook praktische zorg, onderdak en waardigheid biedt.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Ziekte &amp; overlijden (15 april 1889)</div>
+            <div>
+              Damiaan ontdekt dat hij zelf lepra heeft opgelopen wanneer hij heet water omstoot en aan zijn voeten niets voelt. Hij overlijdt op <strong>15 april 1889</strong> op Molokai.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">1936 &amp; relikwie</div>
+            <div>
+              Op vraag van België wordt zijn lichaam in 1936 overgebracht naar <strong>Leuven</strong> (ondanks protest van eilandbewoners), aan boord van de <strong>Mercator</strong> (de laatste reis van het schip). Hij is begraven in Leuven. Een <strong>relikwie</strong> is een stukje van het lichaam of een kledingstuk van een heilige dat vereerd wordt, waardoor de heilige niet meer aan één plaats gebonden is.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 4: VRAAG VAN DE WEEK -->
+    <section id="weekvraag" class="page">
+      <div class="card">
+        <span class="pill pill-amber">Vragen van de week</span>
+        <h2>Overzicht van de vragen van de week uit je notities</h2>
+        <p>
+          In de lessen vormt de <em>Vraag van de week</em> telkens een vertrekpunt om symboliek, traditie, geloof en ethiek te verbinden met het dagelijks leven.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-blue">Vraag 1 · Sterren &amp; heiligen</span>
+          <h3>Waar komen "Laurentius tranen" vandaan?</h3>
+          <p>
+            <strong>Antwoord:</strong> Dat zijn vallende sterren die rond <strong>10 augustus</strong> te zien zijn, op de feestdag en sterfdag van de heilige <strong>Laurentius</strong>.
+          </p>
+          <ul>
+            <li><strong>Martelaar:</strong> iemand die zijn leven geeft voor zijn geloof.</li>
+            <li><strong>Patroonheilige:</strong> Laurentius is beschermheilige / patroonheilige van de koks.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-blue">Vraag 2 · Kerkgebouw (17/09/2026)</span>
+          <h3>Waarom staat er een haan op de kerk?</h3>
+          <p>
+            <strong>Antwoord:</strong> Als oud christelijk symbool om het kwade weg te jagen en te beschermen tegen het kwade.
+          </p>
+          <p>
+            De haan kondigt als eerste dier de nieuwe dag, het licht en daarmee het goede aan.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-blue">Vraag 3 · Kerk &amp; huwelijk</span>
+          <h3>Waarom zit de bruidegom rechts en de bruid links van het altaar?</h3>
+          <p>
+            <strong>Antwoord:</strong> Vroeger waren kerken vaak georiënteerd op het <strong>oosten</strong> (de richting van de opkomende zon en de verrijzenis van Jezus met Pasen: licht/dag/leven sterker dan duister/nacht/dood).
+          </p>
+          <p>
+            In de notities staat bij die oude symboliek: <em>rechts = zuid = licht = goede (man)</em> en <em>links = noord = duister = kwaad (vrouw)</em> — wat weerspiegelt hoe vrouwen in de vroegere samenleving vaak een minderwaardige positie kregen toebedeeld.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-blue">Vraag 4 · Kerkelijke termen</span>
+          <h3>Wat betekent "kardinaliseren" en wat doet een kardinaal?</h3>
+          <p>
+            <strong>Kardinaliseren:</strong> het rood kleuren van een gerecht (bijv. tomatenpuree bij rijst doen), verwijzend naar het rode gewaad van kardinalen.
+          </p>
+          <p>
+            <strong>Kardinaal:</strong> een bisschop (mannelijk, ongehuwd) die raadgever is van de paus en mogelijk tot paus kan worden gekozen. Bij het overlijden van de paus komen kardinalen in <strong>conclaaf</strong> in Rome bijeen en stemmen ze tot een <strong>2/3-meerderheid</strong>. <strong>Witte rook</strong> kondigt de nieuwe paus aan, die een eigen pausnaam en een wit gewaad krijgt.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-teal">Wijdingen in de kerk</span>
+        <h2>Overzicht van de graden in de notities</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Graad / positie</th>
+              <th>Kenmerken in de notities</th>
+              <th>Taken / sacramenten in de notities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Leek</strong></td>
+              <td>Lid van de geloofsgemeenschap</td>
+              <td>Doopsel</td>
+            </tr>
+            <tr>
+              <td><strong>2. Diaken</strong></td>
+              <td>Mannen (gehuwd of ongehuwd)</td>
+              <td>Ziekenzalving, huwelijk</td>
+            </tr>
+            <tr>
+              <td><strong>3. Priester</strong></td>
+              <td>Man, ongehuwd</td>
+              <td>Eucharistie, biecht</td>
+            </tr>
+            <tr>
+              <td><strong>4. Bisschop / Kardinaal</strong></td>
+              <td>Mannelijk, ongehuwd (kardinaal is bisschop, raadgever van de paus en kiest/wordt paus)</td>
+              <td>Priesterwijding, vormsel (en deelname aan het conclaaf)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGINA 5: OEFENINGEN & ZELFCHECK -->
+    <section id="oefeningen" class="page">
+      <div class="card">
+        <span class="pill pill-blue">Deel A · Meerkeuze</span>
+        <h2>Meerkeuzetoets (12 vragen)</h2>
+        <div class="score-box">
+          <div>
+            <strong>Score:</strong> <span id="scoreText">0 / 12</span> beantwoord
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Toets resetten</button>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-teal">Deel B · Open vragen</span>
+        <h2>Open zelfcheckvragen (10 vragen)</h2>
+        <p>Probeer eerst zelf een antwoord te formuleren en klap daarna het modelantwoord open om te controleren.</p>
+        <div class="toolbar">
+          <button type="button" class="btn btn-primary" onclick="setAllOpenAnswers(true)">Toon alle modelantwoorden</button>
+          <button type="button" class="btn btn-secondary" onclick="setAllOpenAnswers(false)">Verberg alle modelantwoorden</button>
+        </div>
+        <div id="openQuestionsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Examenhulp Godsdienst (5de jaar) · Samenvatting op basis van je cursusnotities
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        q: "1. Wat betekent 'ethiek' volgens je notities?",
+        options: [
+          "Het opstellen van burgerlijke wetten voor de overheid",
+          "Het bestuderen van en nadenken over menselijk gedrag met betrekking tot goed en kwaad",
+          "Het voorspellen van natuurrampen en weersveranderingen"
+        ],
+        answer: 1,
+        explanation: "Ethiek draait om nadenken over menselijk gedrag en de vraag wat goed en kwaad is."
+      },
+      {
+        q: "2. Welke zin beschrijft het beste wat een 'norm' is?",
+        options: [
+          "Een regel, afspraak of wet die kwetsbare waarden beschermt",
+          "Een gevoel van spijt nadat je iets hebt gedaan",
+          "Een vallende ster op 10 augustus"
+        ],
+        answer: 0,
+        explanation: "Normen beschermen waarden — zeker wanneer die waarden kwetsbaar zijn."
+      },
+      {
+        q: "3. Wat is een ethisch dilemma?",
+        options: [
+          "Een situatie waarin een persoon voor een moeilijke keuze staat waarbij waarden/plichten botsen",
+          "Het rood kleuren van rijst met tomatenpuree",
+          "Een verkiezing van een nieuwe paus met witte rook"
+        ],
+        answer: 0,
+        explanation: "Bij een ethisch dilemma moet iemand een moeilijke keuze maken tussen spanningen/waarden."
+      },
+      {
+        q: "4. Welk ethisch gevolg wordt bij zwart werk in de notities genoemd?",
+        options: [
+          "Minder overheidsinkomsten waardoor er minder middelen zijn voor kwetsbaren of belastingen stijgen",
+          "Dat er geen enkele economische winst meer mogelijk is",
+          "Dat het altijd om een natuurramp gaat"
+        ],
+        answer: 0,
+        explanation: "Zwart werk raakt aan overheidsinkomsten en solidariteit met kwetsbare groepen zoals zieken, werklozen, armen en ouderen."
+      },
+      {
+        q: "5. Waarvoor staat 'PPP' bij duurzaam ondernemen?",
+        options: [
+          "People, Planet, Profit",
+          "Priester, Paus, Patroonheilige",
+          "Plan, Prijs, Product"
+        ],
+        answer: 0,
+        explanation: "Het PPP-model kijkt naar mens (People), milieu/aarde (Planet) en winst/economie (Profit)."
+      },
+      {
+        q: "6. Hoe werkt een 'afkeurend geweten' (a posteriori)?",
+        options: [
+          "Het oordeelt achteraf over eigen gedrag (schuldgevoel) of over het handelen van anderen",
+          "Het voorspelt exact het weer voor de volgende dag",
+          "Het is alleen aanwezig bij dieren"
+        ],
+        answer: 0,
+        explanation: "A posteriori betekent achteraf; het geweten kan dan afkeuren (schuldgevoel of verontwaardiging) of goedkeuren."
+      },
+      {
+        q: "7. Welke benadering van het kwade legt de nadruk op situatie, groep of autoriteit (zoals Milgram en Die Welle)?",
+        options: [
+          "Contextualisering",
+          "Kardinalisering",
+          "Relikwievorming"
+        ],
+        answer: 0,
+        explanation: "Contextualisering plaatst het handelen in de ruimere context, groep of bevelsstructuur."
+      },
+      {
+        q: "8. Wat is 'depersonalisering' als mechanisme van kwaad gedrag?",
+        options: [
+          "Mensen reduceren tot een nummer of categorie in plaats van ze als uniek persoon te zien",
+          "Het vieren van een feestdag met vallende sterren",
+          "Het kiezen van een pausnaam"
+        ],
+        answer: 0,
+        explanation: "Een kampnummer (zoals 126692) is een typisch voorbeeld van depersonalisering."
+      },
+      {
+        q: "9. Waarom koos Jozef De Veuster de naam 'Damiaan' bij zijn priesterwijding?",
+        options: [
+          "Als teken van een nieuw begin en verbondenheid met het verhaal van de broers Cosmas en Damianus",
+          "Omdat hij in Leuven geboren was",
+          "Omdat de Mercator zo heette"
+        ],
+        answer: 0,
+        explanation: "Hij koos de naam Damiaan voor een nieuw begin en geïnspireerd door de heilige broers."
+      },
+      {
+        q: "10. Hoe kwam Pater Damiaan te weten dat hij lepra had?",
+        options: [
+          "Hij stootte warm water om en voelde niets aan zijn voeten",
+          "Hij las het in een krant uit Leuven",
+          "Hij kreeg het te horen tijdens het conclaaf"
+        ],
+        answer: 0,
+        explanation: "Door het omstoten van warm water merkte hij dat hij op zijn voeten niets meer voelde."
+      },
+      {
+        q: "11. Wat betekent 'kardinaliseren' volgens de notities?",
+        options: [
+          "Een gerecht rood kleuren, bijvoorbeeld met tomatenpuree bij rijst",
+          "Een nieuwe paus kiezen met 2/3 van de stemmen",
+          "Een haan op de kerktoren plaatsen"
+        ],
+        answer: 0,
+        explanation: "Het verwijst naar de rode kleur van het gewaad van kardinalen."
+      },
+      {
+        q: "12. Welk teken laat weten dat de kardinalen in het conclaaf een nieuwe paus hebben gekozen?",
+        options: [
+          "Witte rook",
+          "Een vallende ster op 10 augustus",
+          "Een gele hesje"
+        ],
+        answer: 0,
+        explanation: "Witte rook na de stemming (tot 2/3 meerderheid) is het teken dat er een nieuwe paus is."
+      }
+    ];
+
+    const openQuestionsData = [
+      {
+        q: "1. Leg het verschil uit tussen een waarde en een norm en geef een eigen voorbeeld.",
+        a: "Een waarde is wat voor jou of een groep belangrijk is en richting geeft aan keuzes (bijv. veiligheid of eerlijkheid). Een norm is een concrete regel of wet die helpt om die waarde te beschermen (bijv. een snelheidslimiet of een afspraak)."
+      },
+      {
+        q: "2. Waarom hangt kwetsbaarheid volgens je notities samen met wat je waardevol vindt?",
+        a: "Hoe meer waarde iets voor jou heeft, hoe meer het je raakt en hoe kwetsbaarder je bent als die waarde wordt bedreigd, geschonden of verloren gaat."
+      },
+      {
+        q: "3. Bespreek zwart werk vanuit het economische en het ethische perspectief.",
+        a: "Economisch kan er sprake zijn van een direct voordeel of winst voor betrokkenen, maar de overheid loopt inkomsten mis. Ethicisch gezien kan dat leiden tot minder middelen voor solidariteit met kwetsbare groepen (zoals zieken, werklozen, armen en ouderen) of tot hogere belastingen."
+      },
+      {
+        q: "4. Wat houdt duurzaam ondernemen in volgens het PPP-model en het donutmodel?",
+        a: "Bij het PPP-model (People, Planet, Profit) balanceert een onderneming tussen mensen, planeet/milieu en winst. Het donutmodel benadrukt dat we binnen een veilige ruimte blijven tussen een sociale ondergrens en een ecologisch plafond."
+      },
+      {
+        q: "5. Wat is het verschil tussen een geweten dat achteraf (a posteriori) werkt en een geweten dat vooraf (a priori) overweegt?",
+        a: "Een geweten a posteriori reageert achteraf op een daad of houding (bijv. schuldgevoel of voldoening bij jezelf, of verontwaardiging bij anderen). Een geweten a priori weegt vooraf af wat goed of fout is voordat je handelt."
+      },
+      {
+        q: "6. Vergelijk 'individualisering' en 'contextualisering' als benaderingen van het kwade.",
+        a: "Individualisering zoekt het kwaad bij het individu en diens gedachten of 'gestoordheid' (met risico op stereotypering, propaganda en diabolisering van de dader). Contextualisering kijkt naar de ruimere situatie, autoriteit en groepsdruk (zoals bij Milgram, Die Welle of Otto von Wächter)."
+      },
+      {
+        q: "7. Wat is 'ethisering' bij kwaad gedrag en hoe werkt diabolisering van het slachtoffer?",
+        a: "Bij ethisering wordt kwaad gedrag rechtgepraat of als iets goeds/noodzakelijks voorgesteld (zelfrechtvaardiging). Bij diabolisering van het slachtoffer wordt een groep als slecht, gevaarlijk of minderwaardig voorgesteld om onrecht goed te praten."
+      },
+      {
+        q: "8. Leg de drie mechanismen uit: fragmentatie, depersonalisering en machtswellust.",
+        a: "Fragmentatie verdeelt taken/verantwoordelijkheid in losse stukjes zodat men het geheel niet overziet. Depersonalisering ontneemt mensen hun persoonlijke identiteit (bijv. een nummer). Machtswellust is het nastreven van macht en controle over anderen."
+      },
+      {
+        q: "9. Waarom is het verhaal van Pater Damiaan een voorbeeld van een post-conventionele keuze?",
+        a: "Hij kiest vanuit een innerlijke overtuiging en eigen geweten voor een moeilijke weg (naar Hawaï en uiteindelijk naar de lepralijders op Molokai), in plaats van alleen te kiezen voor wat vertrouwd, veilig of door anderen verwacht is."
+      },
+      {
+        q: "10. Wat is een relikwie en wat gebeurde er met het lichaam van Pater Damiaan in 1936?",
+        a: "Een relikwie is een lichaamsdeel of kledingstuk van een heilige dat vereerd wordt, waardoor de heilige niet meer op één plaats ligt. In 1936 werd Damiaans lichaam met de Mercator overgebracht van Molokai naar Leuven, waar hij nu begraven ligt."
+      }
+    ];
+
+    function showTab(tabId) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+
+      const targetPage = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (targetPage) targetPage.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    function toggleHelp() {
+      document.getElementById("helpBanner").classList.toggle("open");
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement("div");
+        div.className = "quiz-item";
+        div.dataset.answered = "false";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "quiz-q";
+        qTitle.textContent = item.q;
+        div.appendChild(qTitle);
+
+        item.options.forEach((opt, oIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `q_${qIdx}`;
+          input.value = oIdx;
+          input.style.marginRight = "0.5rem";
+
+          input.addEventListener("change", () => handleQuizAnswer(qIdx, oIdx, div));
+
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(opt));
+          div.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `feedback_${qIdx}`;
+        div.appendChild(feedback);
+
+        container.appendChild(div);
+      });
+
+      updateScore();
+    }
+
+    function handleQuizAnswer(qIdx, chosenIdx, cardEl) {
+      const item = quizData[qIdx];
+      const labels = cardEl.querySelectorAll(".option-label");
+      const feedback = document.getElementById(`feedback_${qIdx}`);
+
+      labels.forEach((lbl, idx) => {
+        lbl.classList.remove("correct", "wrong");
+        if (idx === item.answer) {
+          lbl.classList.add("correct");
+        } else if (idx === chosenIdx && chosenIdx !== item.answer) {
+          lbl.classList.add("wrong");
+        }
+      });
+
+      cardEl.dataset.answered = "true";
+      cardEl.dataset.correct = chosenIdx === item.answer ? "true" : "false";
+
+      if (chosenIdx === item.answer) {
+        feedback.style.color = "var(--ok)";
+        feedback.textContent = "Juist! " + item.explanation;
+      } else {
+        feedback.style.color = "var(--bad)";
+        feedback.textContent = "Niet helemaal. " + item.explanation;
+      }
+
+      updateScore();
+    }
+
+    function updateScore() {
+      const items = document.querySelectorAll(".quiz-item");
+      let answered = 0;
+      let correct = 0;
+
+      items.forEach((item) => {
+        if (item.dataset.answered === "true") {
+          answered++;
+          if (item.dataset.correct === "true") correct++;
+        }
+      });
+
+      document.getElementById("scoreText").textContent = `${correct} juist van ${answered} beantwoord (${items.length} vragen totaal)`;
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+    }
+
+    function renderOpenQuestions() {
+      const container = document.getElementById("openQuestionsContainer");
+      container.innerHTML = "";
+
+      openQuestionsData.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "quiz-item";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "quiz-q";
+        qTitle.textContent = item.q;
+        div.appendChild(qTitle);
+
+        const textarea = document.createElement("textarea");
+        textarea.rows = 2;
+        textarea.placeholder = "Schrijf hier eventueel je eigen kladantwoord...";
+        textarea.style.width = "100%";
+        textarea.style.padding = "0.55rem 0.7rem";
+        textarea.style.borderRadius = "8px";
+        textarea.style.border = "1px solid var(--border)";
+        textarea.style.font = "inherit";
+        textarea.style.marginBottom = "0.55rem";
+        div.appendChild(textarea);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-secondary";
+        btn.textContent = "Toon modelantwoord";
+
+        const ansBox = document.createElement("div");
+        ansBox.className = "model-answer";
+        ansBox.id = `open_ans_${idx}`;
+        ansBox.innerHTML = `<strong>Modelantwoord:</strong> ${item.a}`;
+
+        btn.addEventListener("click", () => {
+          const isVisible = ansBox.classList.toggle("visible");
+          btn.textContent = isVisible ? "Verberg modelantwoord" : "Toon modelantwoord";
+        });
+
+        div.appendChild(btn);
+        div.appendChild(ansBox);
+        container.appendChild(div);
+      });
+    }
+
+    function setAllOpenAnswers(show) {
+      openQuestionsData.forEach((_, idx) => {
+        const ansBox = document.getElementById(`open_ans_${idx}`);
+        if (ansBox) {
+          ansBox.classList.toggle("visible", show);
+          const btn = ansBox.previousElementSibling;
+          if (btn && btn.tagName === "BUTTON") {
+            btn.textContent = show ? "Verberg modelantwoord" : "Toon modelantwoord";
+          }
+        }
+      });
+    }
+
+    renderQuiz();
+    renderOpenQuestions();
+  </script>
+</body>
+</html>
